@@ -1,0 +1,396 @@
+[
+  {
+    "slug": "tortila",
+    "name": "Tortila Pyramid",
+    "kind": "Pangan & distribusi",
+    "accent": "#e99b36",
+    "title": "Kulit Tortila, Pangsit & Dimsum untuk Usaha Kuliner",
+    "description": "Informasi produk Tortila Pyramid untuk outlet kebab, reseller, grosir, dan pelanggan bisnis.",
+    "lead": "Dari kebutuhan outlet kebab sampai distribusi grosir, temukan pilihan kulit yang sesuai untuk usaha Anda.",
+    "intro": "Tortila Pyramid memproduksi dan mendistribusikan kulit tortila serta produk kulit pangan untuk kebutuhan usaha kuliner.",
+    "offers": [
+      [
+        "Kulit tortila",
+        "Pilihan besar, sedang, mini, dan catering."
+      ],
+      [
+        "Kulit pangsit",
+        "Informasi produk untuk kebutuhan kuliner dan distribusi."
+      ],
+      [
+        "Kulit dimsum",
+        "Pilihan kulit untuk pelaku usaha dimsum."
+      ]
+    ],
+    "facts": [
+      [
+        "Pelanggan",
+        "Outlet kebab, reseller, dan grosir"
+      ],
+      [
+        "Pemesanan",
+        "Tanya kebutuhan dan ketentuan melalui tim"
+      ],
+      [
+        "Produk",
+        "Tortila dan kulit pangan"
+      ]
+    ],
+    "faq": [
+      [
+        "Produk apa saja yang tersedia?",
+        "Pilihan yang diinformasikan saat ini meliputi tortila besar, sedang, mini, catering, kulit pangsit, dan kulit dimsum."
+      ],
+      [
+        "Bagaimana cara mengetahui harga dan minimum order?",
+        "Harga, minimum order, stok, dan ongkir perlu dikonfirmasi oleh tim sesuai wilayah dan kebutuhan pesanan."
+      ],
+      [
+        "Apakah bisa menjadi reseller?",
+        "Landing page ini menyiapkan jalur informasi reseller. Ketentuan kemitraan perlu dikonfirmasi langsung kepada tim."
+      ]
+    ],
+    "cta": "Tanyakan produk dan pemesanan",
+    "topic": "Tortila Pyramid"
+  },
+  {
+    "slug": "villa",
+    "name": "Pyramid Villa",
+    "kind": "Akomodasi",
+    "accent": "#d66b50",
+    "title": "Rencanakan Menginap di Pyramid Villa Batu",
+    "description": "Informasi Pyramid Villa Batu, tipe villa, fasilitas, pilihan tanggal, dan jalur reservasi.",
+    "lead": "Lihat informasi villa dan siapkan pilihan tipe serta tanggal sebelum menghubungi tim reservasi.",
+    "intro": "Pyramid Villa Batu menyediakan halaman informasi untuk membantu calon tamu mengenal pilihan menginap dan melanjutkan ke proses reservasi.",
+    "offers": [
+      [
+        "Kenali tipe villa",
+        "Detail tipe, kapasitas, dan fasilitas akan ditampilkan setelah data resmi dimasukkan."
+      ],
+      [
+        "Pilih tanggal",
+        "Ketersediaan harus terhubung ke kalender reservasi aktual."
+      ],
+      [
+        "Lanjutkan reservasi",
+        "Kirim tipe villa dan tanggal pilihan ke kanal reservasi resmi."
+      ]
+    ],
+    "facts": [
+      [
+        "Lokasi",
+        "Batu; detail alamat dikonfirmasi Owner"
+      ],
+      [
+        "Reservasi",
+        "Tipe dan tanggal menjadi konteks permintaan"
+      ],
+      [
+        "Pembayaran",
+        "DP dan pelunasan menunggu konfigurasi reservasi/gateway"
+      ]
+    ],
+    "faq": [
+      [
+        "Bagaimana mengecek ketersediaan?",
+        "Pilih tanggal pada kalender reservasi ketika integrasi kalender sudah aktif. Ketersediaan belum ditampilkan pada preview ini."
+      ],
+      [
+        "Berapa harga menginap?",
+        "Harga mengikuti tipe dan tanggal, dan perlu dimasukkan dari data resmi Owner."
+      ],
+      [
+        "Bagaimana pembayaran DP?",
+        "Persentase DP mengikuti pengaturan Owner setelah alur reservasi dan payment gateway diaktifkan."
+      ]
+    ],
+    "cta": "Tanyakan reservasi",
+    "topic": "Pyramid Villa"
+  },
+  {
+    "slug": "frozen",
+    "name": "Pyramid Frozen",
+    "kind": "Pangan beku",
+    "accent": "#5b9c88",
+    "title": "Informasi Produk Pyramid Frozen",
+    "description": "Kenali katalog, cara pemesanan, dan informasi produk Pyramid Frozen.",
+    "lead": "Temukan informasi produk frozen dan jalur pemesanan sesuai ketersediaan katalog.",
+    "intro": "Halaman Pyramid Frozen disiapkan sebagai pusat informasi produk, kategori, dan pemesanan. Rincian katalog, harga, stok, dan pengiriman akan mengikuti data resmi usaha.",
+    "offers": [
+      [
+        "Katalog produk",
+        "Kategori dan detail produk ditampilkan dari katalog resmi."
+      ],
+      [
+        "Informasi penyimpanan",
+        "Petunjuk disampaikan sesuai spesifikasi produk."
+      ],
+      [
+        "Pemesanan",
+        "Checkout diaktifkan setelah katalog, stok, dan pengiriman siap."
+      ]
+    ],
+    "facts": [
+      [
+        "Katalog",
+        "Menunggu data resmi produk"
+      ],
+      [
+        "Stok dan harga",
+        "Harus mengikuti sistem sumber usaha"
+      ],
+      [
+        "Pemesanan",
+        "Kanal resmi dikonfigurasi sebelum publikasi"
+      ]
+    ],
+    "faq": [
+      [
+        "Produk frozen apa yang dijual?",
+        "Daftar produk belum dimasukkan ke preview; Owner perlu menyediakan katalog resmi."
+      ],
+      [
+        "Apakah bisa langsung membayar?",
+        "Checkout belum diaktifkan. Pembayaran baru ditampilkan setelah harga, stok, ongkir, dan gateway siap."
+      ],
+      [
+        "Di wilayah mana produk dikirim?",
+        "Area pengiriman akan ditampilkan berdasarkan jangkauan operasional resmi."
+      ]
+    ],
+    "cta": "Tanyakan produk frozen",
+    "topic": "Pyramid Frozen"
+  },
+  {
+    "slug": "rental",
+    "name": "Website Design Service",
+    "kind": "Jasa pembuatan website",
+    "accent": "#7057d9",
+    "title": "Website Profesional untuk Bisnis Anda",
+    "description": "Layanan pembuatan landing page, website UMKM, company profile, katalog produk, toko online, booking villa, dan website custom.",
+    "lead": "Pilih jenis website dan paket yang sesuai. Lihat fasilitas, bandingkan harga, lalu siapkan permintaan penawaran sesuai kebutuhan bisnis Anda.",
+    "intro": "Website Design Service membantu usaha memilih lingkup pembuatan website secara jelas, dari halaman promosi hingga toko online, booking, dan dashboard khusus.",
+    "offers": [
+      [
+        "Landing page & promosi",
+        "Halaman promosi responsif dengan tombol WhatsApp dan formulir sesuai paket."
+      ],
+      [
+        "Website usaha & katalog",
+        "Company profile atau katalog produk yang disusun sesuai kebutuhan bisnis."
+      ],
+      [
+        "Toko, booking & website custom",
+        "Sistem transaksi, reservasi, atau dashboard dibahas berdasarkan ruang lingkup dan integrasi yang disepakati."
+      ]
+    ],
+    "facts": [
+      [
+        "Jenis layanan",
+        "Promosi, profil usaha, katalog, toko, booking, dan custom"
+      ],
+      [
+        "Harga awal",
+        "Mulai Rp750.000 untuk pembuatan website"
+      ],
+      [
+        "Penawaran",
+        "Domain, hosting, gateway, integrasi, dan maintenance dirinci sesuai kebutuhan"
+      ]
+    ],
+    "faq": [
+      [
+        "Website apa saja yang bisa dipesan?",
+        "Landing page, website UMKM, company profile, katalog produk, toko online, booking villa/hotel, dan website custom."
+      ],
+      [
+        "Apakah harga sudah termasuk domain dan hosting?",
+        "Biaya domain, hosting, gateway, integrasi, serta layanan pihak ketiga mengikuti rincian penawaran."
+      ],
+      [
+        "Apakah formulir ini langsung mengirim pesanan?",
+        "Pada Preview, formulir hanya membuat ringkasan di browser dan belum mengirim data ke Owner atau memproses pembayaran."
+      ]
+    ],
+    "cta": "Lihat paket website",
+    "topic": "Website Design Service"
+  },
+  {
+    "slug": "commerce",
+    "name": "Pyramid Product Commerce",
+    "kind": "Katalog & transaksi",
+    "accent": "#7c66bc",
+    "title": "Produk Digital dan Fisik dari Pyramid",
+    "description": "Jelajahi katalog produk Pyramid dan lanjutkan ke checkout bila transaksi tersedia.",
+    "lead": "Satu tempat untuk menjelajahi produk digital maupun fisik dari usaha Pyramid.",
+    "intro": "Pyramid Product Commerce dirancang sebagai pusat katalog dan transaksi. Setiap produk harus memiliki informasi, harga, ketersediaan, metode pemenuhan, dan aturan yang jelas.",
+    "offers": [
+      [
+        "Katalog terkurasi",
+        "Produk dikelompokkan berdasarkan kategori dan jenis."
+      ],
+      [
+        "Detail yang transparan",
+        "Informasi, harga, stok, pengiriman, atau akses digital mengikuti data resmi."
+      ],
+      [
+        "Checkout terhubung",
+        "Pesanan dan pembayaran dicatat hingga konfirmasi dan pemenuhan."
+      ]
+    ],
+    "facts": [
+      [
+        "Produk",
+        "Digital dan fisik sesuai katalog"
+      ],
+      [
+        "Transaksi",
+        "Checkout menunggu integrasi merchant"
+      ],
+      [
+        "Pemenuhan",
+        "Pengiriman fisik atau akses digital sesuai produk"
+      ]
+    ],
+    "faq": [
+      [
+        "Produk apa yang tersedia?",
+        "Katalog belum diisi pada preview ini. Produk akan muncul setelah data Owner dimasukkan."
+      ],
+      [
+        "Bagaimana pembayaran dilakukan?",
+        "Checkout akan memakai payment gateway yang disetujui untuk merchant usaha terkait."
+      ],
+      [
+        "Bagaimana saya menerima produk?",
+        "Metode pengiriman atau akses digital ditampilkan pada detail produk dan invoice."
+      ]
+    ],
+    "cta": "Jelajahi katalog",
+    "topic": "Pyramid Product Commerce"
+  },
+  {
+    "slug": "ef",
+    "name": "EF Bimbel",
+    "kind": "Pendidikan",
+    "accent": "#4caa9a",
+    "title": "Belajar Lebih Terarah bersama EF Bimbel",
+    "description": "Informasi EF Bimbel untuk siswa dan orang tua: AI Tutor, latihan, tryout, dan perkembangan belajar.",
+    "lead": "Dukung proses belajar dengan tutor AI, latihan, tryout, dan ringkasan perkembangan siswa.",
+    "intro": "EF Bimbel adalah layanan belajar untuk siswa dan orang tua. Sistem yang dikembangkan mencakup AI Tutor, bank latihan, tryout online, dan dashboard perkembangan.",
+    "offers": [
+      [
+        "AI Tutor",
+        "Membantu siswa memahami soal dan langkah pengerjaan."
+      ],
+      [
+        "Latihan dan tryout",
+        "Bank latihan terpisah dari tryout dengan hasil belajar."
+      ],
+      [
+        "Perkembangan siswa",
+        "Dashboard membantu siswa dan orang tua melihat kemajuan."
+      ]
+    ],
+    "facts": [
+      [
+        "Pengguna",
+        "Siswa dan orang tua/wali"
+      ],
+      [
+        "Belajar",
+        "AI Tutor, latihan, dan tryout"
+      ],
+      [
+        "Akses",
+        "Pendaftaran dan login mengarah ke aplikasi EF"
+      ]
+    ],
+    "faq": [
+      [
+        "Untuk jenjang apa EF Bimbel?",
+        "Materi dan paket mengikuti jenjang yang tersedia pada aplikasi EF Bimbel."
+      ],
+      [
+        "Apakah AI Tutor memberi jawaban saja?",
+        "Tujuan AI Tutor adalah membantu siswa memahami soal dan pembahasannya."
+      ],
+      [
+        "Bagaimana mulai belajar?",
+        "Pendaftaran, paket, dan akses belajar harus mengikuti konfigurasi layanan yang aktif."
+      ]
+    ],
+    "cta": "Lihat informasi belajar",
+    "topic": "EF Bimbel"
+  },
+  {
+    "slug": "webai",
+    "name": "webAI",
+    "kind": "Platform AI",
+    "accent": "#4472c4",
+    "title": "Buat website dan produk digital dengan bantuan AI",
+    "description": "webAI membantu UMKM, pebisnis, kreator, dan perusahaan membuat website, ebook, flipbook, konten, serta mengelola proyek digital.",
+    "lead": "Cukup tulis ide dengan bahasa sehari-hari. webAI membantu Anda memulai website, landing page, flipbook, dan konten—lalu lanjutkan mengeditnya di satu workspace.",
+    "intro": "Website, Engine, Business with AI. webAI menyatukan alat pembuatan website dan produk digital berbantuan AI, workspace proyek, serta pilihan langganan yang dapat dibayar melalui Scalev.",
+    "offers": [
+      [
+        "Website dengan AI",
+        "Tulis kebutuhan dengan bahasa sehari-hari untuk memulai website atau landing page, lalu sesuaikan hasilnya."
+      ],
+      [
+        "Ebook & flipbook",
+        "Susun materi menjadi ebook dan flipbook digital melalui AI Flipbook Generator."
+      ],
+      [
+        "Produk untuk dijual",
+        "Siapkan produk digital maupun fisik untuk alur usaha dan penjualan Anda."
+      ],
+      [
+        "Workspace proyek",
+        "Kelola proyek website, flipbook, dan konten bersama fasilitas yang tersedia di paket."
+      ],
+      [
+        "Langganan melalui Scalev",
+        "Pilih paket Pro atau Pro Plus dan selesaikan pembayaran langganan melalui checkout Scalev."
+      ]
+    ],
+    "facts": [
+      [
+        "Untuk siapa",
+        "UMKM, pebisnis, kreator, dan perusahaan"
+      ],
+      [
+        "Pembuatan",
+        "Website, landing page, ebook, flipbook, konten, dan gambar AI sesuai kuota"
+      ],
+      [
+        "Paket",
+        "Pro mulai Rp99.000; Pro Plus mulai Rp199.000 per bulan"
+      ]
+    ],
+    "faq": [
+      [
+        "Apa yang bisa dibuat dengan webAI?",
+        "webAI menyediakan AI Website Generator, AI Flipbook Generator, AI Content Studio, AI Image Generator sesuai kuota, template sesuai paket, serta pengelolaan proyek."
+      ],
+      [
+        "Apakah saya harus bisa coding?",
+        "Anda dapat memulai dengan menulis kebutuhan menggunakan bahasa sehari-hari, lalu mengedit hasilnya sesuai kebutuhan."
+      ],
+      [
+        "Apakah webAI cocok untuk usaha saya?",
+        "webAI ditujukan bagi UMKM, pebisnis, kreator, dan perusahaan yang ingin membuat atau mengelola aset digital."
+      ],
+      [
+        "Bagaimana pembayaran langganan?",
+        "Pilih paket Pro atau Pro Plus dan periode langganan, lalu checkout melalui Scalev. Nominal pembayaran mengikuti harga yang ditampilkan pada produk."
+      ],
+      [
+        "Setelah pembayaran, bagaimana mendapatkan akses?",
+        "Halaman produk Scalev menyatakan akses atau instruksi akses dikirim setelah pembayaran berhasil. Pastikan email checkout dapat dibuka untuk menerima instruksi."
+      ]
+    ],
+    "cta": "Lihat paket langganan",
+    "topic": "webAI"
+  }
+]

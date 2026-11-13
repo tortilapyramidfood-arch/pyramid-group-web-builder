@@ -1,0 +1,2 @@
+# Only needed to regenerate the optional hero video asset.
+Pillow>=9.0

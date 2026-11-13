@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b4c">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Owner Control Center | PYRAI.NET</title>
+<meta name="description" content="Panel pratinjau Owner untuk mengatur konten, SEO, identitas, CTA, dan video hero situs Pyramid Group.">
+<link rel="canonical" href="https://owner.pyrai.net/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/owner-app-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Owner Control Center | PYRAI.NET">
+<meta property="og:description" content="Panel pratinjau Owner untuk mengatur konten, SEO, identitas, CTA, dan video hero situs Pyramid Group.">
+<meta property="og:url" content="https://owner.pyrai.net/">
+<link rel="stylesheet" href="/assets/site.css?v=115895b208fc">
+<script defer src="/assets/settings-defaults.js?v=d56317c70547"></script>
+<script defer src="https://pyrai.net/rental/config.js"></script>
+<script defer src="/assets/site.js?v=0faead9865bd"></script>
+</head>
+<body class="owner-page" data-site-id="owner">
+<a class="skip-link" href="#konten">Lewati ke konten</a>
+<header class="site-header">
+  <a class="brand" href="https://pyrai.net/" aria-label="Kembali ke situs Pyramid Group">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><strong>PYRAMID</strong><small>GROUP</small></span>
+  </a>
+  <a class="nav-cta" href="https://pyrai.net/">Kembali ke situs utama <span aria-hidden="true">↗</span></a>
+  <button class="nav-cta pwa-install-cta" id="pwa-install" type="button" hidden>Pasang aplikasi</button>
+</header>
+<main id="konten" class="owner-shell">
+  <aside class="owner-sidebar" id="owner-sidebar"><p class="eyebrow">Owner workspace</p><h1>Pengaturan<br>semua web.</h1><p>Kelola identitas dan konten tiap situs dari satu panel.</p><div class="owner-side-links" id="owner-side-links"><a class="active" href="#sites-dashboard">Semua Website</a><a href="#scalev">Integrasi Global · Scalev</a></div><a class="owner-back" href="https://pyrai.net/">← Kembali ke PYRAI.NET</a></aside>
+  <section class="owner-main">
+      <div class="owner-top"><div><p class="eyebrow">Owner Control Center</p><h2>Atur halaman tanpa menyentuh kode.</h2></div><span class="owner-status"><i></i> Mode privat</span></div>
+    <div class="owner-notice"><strong>Panel Owner privat</strong><p>Pengaturan situs dan media disimpan di penyimpanan pusat PYRAI.NET, lalu dibaca oleh landing page. Akses perubahan tetap dibatasi ke halaman Owner privat. Nomor WhatsApp dan tautan transaksi harus memakai data resmi; secret key payment gateway tidak dimasukkan ke panel ini.</p></div>
+    <section id="sites-dashboard" class="owner-card sites-dashboard" aria-labelledby="sites-dashboard-title">
+      <div class="owner-card-heading"><span class="step-chip">◎</span><div><h3 id="sites-dashboard-title">Semua Website</h3><p>Pilih satu website untuk membuka pengaturan khusus domain tersebut.</p></div></div>
+      <div class="site-card-grid" id="site-card-grid"></div>
+    </section>
+    <section id="workspace-header" class="owner-card workspace-header" hidden aria-live="polite">
+      <div><p class="eyebrow">Workspace website aktif</p><h3 id="workspace-name"></h3><p id="workspace-domain"></p><small id="workspace-kind"></small></div>
+      <div class="workspace-actions"><span class="draft-status">Status publikasi belum diverifikasi</span><a id="workspace-preview" class="button button-quiet" href="https://pyrai.net/" target="_blank" rel="noopener">Buka Website ↗</a><button type="button" id="workspace-back" class="button button-quiet">← Semua Website</button></div>
+    </section>
+    <form id="owner-form">
+      <section class="owner-card" id="pengaturan"><div class="owner-card-heading"><span class="step-chip">01</span><div><h3>Identitas & kontak website</h3><p>Perubahan hanya berlaku untuk domain yang tampil pada workspace aktif.</p></div></div>
+        <label class="field-label" for="site-select">Pindah website</label><select id="site-select"><option value="home">pyrai.net — Pyramid Group</option><option value="tortila">tortilapyramid.pyrai.net — Tortila Pyramid</option><option value="villa">pyramidvilla.pyrai.net — Pyramid Villa Batu</option><option value="frozen">frozen.pyrai.net — Pyramid Frozen</option><option value="commerce">commerce.pyrai.net — Pyramid Product Commerce</option><option value="ef">ef.pyrai.net — EF Bimbel</option><option value="webai">webai.pyrai.net — webAI</option></select>
+        <div class="field-grid"><div><label class="field-label" for="site-title">Judul hero</label><input id="site-title" maxlength="90" required></div><div><label class="field-label" for="site-cta">Teks tombol utama</label><input id="site-cta" maxlength="36" required></div></div>
+        <label class="field-label" for="site-lead">Deskripsi singkat</label><textarea id="site-lead" rows="3" maxlength="220" required></textarea>
+        <div class="field-grid"><div><label class="field-label" for="site-accent">Warna aksen</label><div class="color-field"><input id="site-accent" type="color"><span id="color-value">#e8a544</span></div></div><div><label class="field-label" for="site-contact">Tautan utama selain WhatsApp</label><input id="site-contact" type="url" placeholder="https://... atau kosongkan"></div></div>
+        <div class="field-grid"><div><label class="field-label" for="whatsapp-number">Nomor WhatsApp resmi</label><input id="whatsapp-number" inputmode="tel" placeholder="6281234567890"></div><div><label class="field-label" for="whatsapp-message">Pesan awal WhatsApp</label><input id="whatsapp-message" maxlength="300" placeholder="Halo, saya ingin bertanya..."></div></div>
+      </section>
+      <section class="owner-card" id="tampilan"><div class="owner-card-heading"><span class="step-chip">02</span><div><h3>Tata letak dan tampilan</h3><p>Atur susunan hero, warna latar, ukuran header, dan posisi media.</p></div></div>
+        <div class="field-grid"><div><label class="field-label" for="hero-layout">Tata letak hero</label><select id="hero-layout"><option value="split">Dua kolom</option><option value="full-bleed">Video besar memenuhi header</option></select></div><div><label class="field-label" for="hero-height">Tinggi area hero <small>piksel</small></label><input id="hero-height" type="number" min="420" max="1000" step="20" value="600"></div></div>
+        <label class="field-label" for="hero-media-mode">Media utama</label><select id="hero-media-mode"><option value="video">Video</option><option value="photo">Foto</option></select>
+        <div class="field-grid"><div><label class="field-label" for="background-color">Warna latar hero</label><div class="color-field"><input id="background-color" type="color" value="#f8f7f2"><span id="background-value">#f8f7f2</span></div></div><div><label class="field-label" for="text-color">Warna teks hero</label><div class="color-field"><input id="text-color" type="color" value="#152c3b"><span id="text-value">#152c3b</span></div></div></div>
+        <div class="field-grid"><div><label class="field-label" for="hero-position">Posisi video/foto</label><select id="hero-position"><option value="center">Tengah</option><option value="top">Atas</option><option value="bottom">Bawah</option><option value="left">Kiri</option><option value="right">Kanan</option></select></div><div><label class="field-label" for="header-style">Gaya header</label><select id="header-style"><option value="glass">Kaca transparan</option><option value="solid">Latar solid</option></select></div></div>
+        <div class="field-grid"><div><label class="field-label" for="hero-image-file">Foto hero</label><input id="hero-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div><div><label class="field-label" for="background-image-file">Foto latar</label><input id="background-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div></div>
+        <label class="field-label" for="logo-file">Logo usaha</label><input id="logo-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+        <p class="field-hint">Foto maksimal 15 MB. Video maksimal 80 MB. Pilih media yang ringan agar halaman tetap cepat dibuka.</p>
+        <p class="field-hint" id="upload-state" role="status" aria-live="polite">Foto dan video akan diunggah ke penyimpanan pusat.</p>
+      </section>
+      <section class="owner-card" id="seo"><div class="owner-card-heading"><span class="step-chip">03</span><div><h3>SEO halaman</h3><p>Judul dan deskripsi untuk hasil pencarian.</p></div></div>
+        <label class="field-label" for="seo-title">SEO title <small>disarankan maksimal 60 karakter</small></label><input id="seo-title" maxlength="70" required>
+        <label class="field-label" for="seo-description">Meta description <small>ringkas dan spesifik</small></label><textarea id="seo-description" rows="3" maxlength="170" required></textarea>
+      </section>
+      <section class="owner-card" id="video"><div class="owner-card-heading"><span class="step-chip">04</span><div><h3>Video hero</h3><p>Unggah video berizin untuk header besar atau masukkan URL HTTPS.</p></div></div>
+        <label class="field-label" for="video-url">URL video MP4/WebM</label><input id="video-url" type="url" inputmode="url" placeholder="https://cdn.pyrai.net/video-hero.mp4">
+        <label class="field-label" for="video-file">Unggah video dari perangkat</label><input id="video-file" type="file" accept="video/mp4,video/webm">
+        <p class="field-hint">File video maksimal 80 MB. Video diunggah ke hosting, lalu dapat dipakai di semua perangkat.</p><video id="video-preview" class="owner-video-preview" controls muted playsinline poster="/assets/hero-pyramid.jpg"><source src="/assets/hero-pyramid.mp4" type="video/mp4"></video>
+      </section>
+      <section class="owner-card" id="publikasi"><div class="owner-card-heading"><span class="step-chip">05</span><div><h3>Publikasi dan data transaksi</h3><p>Status per halaman, kontak, dan checkout.</p></div></div>
+        <div class="owner-checklist"><div><span class="check-pending">!</span><span><strong>Kontak resmi</strong><small>Masukkan nomor WhatsApp resmi di bagian pengaturan</small></span></div><div><span class="check-pending">!</span><span><strong>Payment gateway</strong><small>Belum dihubungkan; checkout tetap nonaktif</small></span></div><div><span class="check-ready">✓</span><span><strong>Domain utama dan Owner</strong><small>pyrai.net dan owner.pyrai.net aktif</small></span></div><div><span class="check-ready">✓</span><span><strong>Media hero</strong><small>Video brand dan unggah media pusat tersedia</small></span></div></div>
+        <label class="field-label" for="gateway-provider">Gateway yang disiapkan</label><select id="gateway-provider"><option value="none">Belum dipilih</option><option value="scalev">Scalev</option><option value="midtrans">Midtrans</option><option value="other">Gateway lain</option></select>
+        <p class="field-hint">Pilihan ini hanya catatan pratinjau. Checkout tetap nonaktif sampai integrasi backend, merchant, webhook, dan uji transaksi selesai. Secret key tidak dimasukkan ke halaman ini.</p>
+      </section>
+      <section class="owner-card tortila-owner-card" id="tortila-settings" hidden>
+        <div class="owner-card-heading"><span class="step-chip">T</span><div><h3>Pengaturan Tortila Pyramid</h3><p>Kelola konten, katalog, media, dan kontak Tortila di ruang khusus. Data ini hanya berlaku untuk Tortila Pyramid dan tidak mengubah pengaturan website lain.</p></div></div>
+        <div class="owner-notice tortila-scope-note"><strong>Ruang pengaturan Tortila</strong><p>Judul, warna, video, WhatsApp, SEO, produk, dan galeri tersimpan pada profil Tortila Pyramid tersendiri.</p></div>
+        <h4 class="tortila-owner-heading">Profil usaha & informasi produk</h4>
+        <div class="field-grid"><div><label class="field-label" for="tortila-tagline">Label hero</label><input id="tortila-tagline" maxlength="100"></div><div><label class="field-label" for="tortila-location">Alamat pabrik / lokasi tampil</label><input id="tortila-location" maxlength="180"></div></div>
+        <label class="field-label" for="tortila-description">Ringkasan produk</label><textarea id="tortila-description" rows="2" maxlength="400"></textarea>
+        <label class="field-label" for="tortila-about">Tentang Tortila Pyramid</label><textarea id="tortila-about" rows="4" maxlength="2000"></textarea>
+        <div class="field-grid"><div><label class="field-label" for="tortila-factory">Informasi produksi & kemasan</label><textarea id="tortila-factory" rows="3" maxlength="1500"></textarea></div><div><label class="field-label" for="tortila-quality">Keunggulan / catatan produk</label><textarea id="tortila-quality" rows="3" maxlength="1500"></textarea></div></div>
+        <div class="field-grid"><div><label class="field-label" for="tortila-map">Google Maps</label><input id="tortila-map" type="url" placeholder="https://maps.app.goo.gl/..."></div><div class="field-grid"><div><label class="field-label" for="tortila-instagram">Instagram</label><input id="tortila-instagram" type="url" placeholder="https://instagram.com/..."></div><div><label class="field-label" for="tortila-tiktok">TikTok</label><input id="tortila-tiktok" type="url" placeholder="https://tiktok.com/@..."></div></div></div>
+        <label class="field-label" for="tortila-distribution">Area distribusi <small>satu wilayah per baris</small></label><textarea id="tortila-distribution" rows="3" placeholder="Contoh: Jawa Timur"></textarea>
+        <label class="field-label" for="tortila-buyers">Segmen pelanggan <small>satu jenis pelanggan per baris</small></label><textarea id="tortila-buyers" rows="3" placeholder="Outlet kebab&#10;Reseller&#10;Grosir"></textarea>
+        <h4 class="tortila-owner-heading">Katalog produk Tortila Pyramid</h4>
+        <p class="field-hint">Atur ukuran dan keterangan sesuai data resmi. Harga, stok, minimum order, serta status pembayaran belum ditampilkan atau dijanjikan dari katalog ini.</p>
+        <div id="tortila-product-editor" class="tortila-product-editor"></div>
+        <button class="button button-quiet" id="tortila-add-product" type="button">+ Tambah produk</button>
+        <h4 class="tortila-owner-heading">Foto dan video Tortila Pyramid</h4>
+        <label class="field-label" for="tortila-gallery-files">Unggah foto produk / pabrik</label><input id="tortila-gallery-files" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+        <label class="field-label" for="tortila-gallery-urls">URL foto galeri <small>satu URL HTTPS per baris</small></label><textarea id="tortila-gallery-urls" rows="4" placeholder="https://..."></textarea>
+        <label class="field-label" for="tortila-video-files">Unggah video produk / proses</label><input id="tortila-video-files" type="file" accept="video/mp4,video/webm" multiple>
+        <label class="field-label" for="tortila-video-urls">URL video galeri <small>satu URL HTTPS per baris</small></label><textarea id="tortila-video-urls" rows="3" placeholder="https://..."></textarea>
+        <p class="field-hint" id="tortila-media-state">Foto dan video akan tersimpan di media pusat. Tekan Simpan setelah unggah.</p>
+      </section>
+      <section class="owner-card villa-owner-card" id="villa-settings" hidden><div class="owner-card-heading"><span class="step-chip">06</span><div><h3>Pengaturan Pyramid Villa</h3><p>Konten halaman, tipe kamar, fasilitas, media, lokasi, dan ketentuan DP. Tampil khusus saat Pyramid Villa dipilih.</p></div></div>
+        <h4 class="villa-owner-heading">Identitas & informasi</h4>
+        <div class="field-grid"><div><label class="field-label" for="villa-tagline">Label hero</label><input id="villa-tagline" maxlength="100"></div><div><label class="field-label" for="villa-location">Alamat/lokasi tampil</label><input id="villa-location" maxlength="180"></div></div>
+        <label class="field-label" for="villa-description">Deskripsi singkat</label><textarea id="villa-description" rows="2" maxlength="400"></textarea>
+        <label class="field-label" for="villa-about">Tentang villa</label><textarea id="villa-about" rows="4" maxlength="2000"></textarea>
+        <div class="field-grid"><div><label class="field-label" for="villa-map">Tautan Google Maps</label><input id="villa-map" type="url" placeholder="https://maps.app.goo.gl/..."></div><div><label class="field-label" for="villa-instagram">Instagram</label><input id="villa-instagram" type="url" placeholder="https://instagram.com/..."></div></div>
+        <div class="field-grid"><div><label class="field-label" for="villa-tiktok">TikTok</label><input id="villa-tiktok" type="url" placeholder="https://tiktok.com/@..."></div><div><label class="field-label" for="villa-checkin">Jam check-in / check-out</label><div class="field-grid"><input id="villa-checkin" type="time"><input id="villa-checkout" type="time"></div></div></div>
+        <div class="field-grid"><div><label class="field-label" for="villa-max-stay">Maksimum lama menginap <small>malam</small></label><input id="villa-max-stay" type="number" min="1" max="365"></div><div><label class="field-label" for="villa-dp">DP standar <small>persen, bisa diubah per tipe</small></label><input id="villa-dp" type="number" min="0" max="100"></div></div>
+        <div class="field-grid"><div><label class="field-label" for="villa-rating">Rating Google</label><input id="villa-rating" type="number" min="0" max="5" step="0.1"></div><div><label class="field-label" for="villa-reviews">Jumlah ulasan Google</label><input id="villa-reviews" type="number" min="0" max="1000000"></div></div>
+        <label class="field-label" for="villa-nearby">Destinasi sekitar <small>satu baris per destinasi</small></label><textarea id="villa-nearby" rows="3"></textarea>
+        <label class="field-label" for="villa-amenities">Fasilitas umum <small>satu baris per fasilitas</small></label><textarea id="villa-amenities" rows="4"></textarea>
+        <h4 class="villa-owner-heading">Tipe villa & harga per malam</h4><p class="field-hint">Aktifkan tipe hanya jika benar-benar bisa dipesan. Harga 0 akan ditampilkan sebagai “Tanya admin”.</p><div id="villa-type-editor" class="villa-type-editor"></div>
+        <h4 class="villa-owner-heading">Galeri & video</h4><label class="field-label" for="villa-gallery-files">Unggah foto galeri</label><input id="villa-gallery-files" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><label class="field-label" for="villa-gallery-urls">URL foto galeri <small>satu URL HTTPS per baris</small></label><textarea id="villa-gallery-urls" rows="4" placeholder="https://..."></textarea>
+        <label class="field-label" for="villa-video-files">Unggah video villa</label><input id="villa-video-files" type="file" accept="video/mp4,video/webm" multiple><label class="field-label" for="villa-video-urls">URL video <small>satu URL HTTPS per baris</small></label><textarea id="villa-video-urls" rows="3" placeholder="https://..."></textarea>
+        <p class="field-hint" id="villa-media-state">Foto dan video akan tersimpan di media pusat setelah diunggah.</p>
+      </section>
+      <div class="owner-actions"><button class="button button-primary" type="submit">Simpan perubahan website</button><button class="button button-quiet" type="button" id="preview-page">Preview Website</button><button class="button button-quiet" type="button" id="reset-settings">Kembalikan bawaan website ini</button><span id="save-state" role="status" aria-live="polite"></span></div>
+    </form>
+      <section class="owner-card" id="scalev"><div class="owner-card-heading"><span class="step-chip">07</span><div><h3>Scalev · Produk & pembayaran</h3><p>Pengaturan integrasi tingkat Pyramid Group, tersedia dari semua workspace website.</p></div></div>
+        <div class="owner-checklist"><div><span id="scalev-status-icon" class="check-pending">!</span><span><strong id="scalev-status-title">Scalev belum terhubung</strong><small id="scalev-status-text">Katalog belum disinkronkan.</small></span></div></div>
+        <label class="field-label" for="scalev-api-key">API key Scalev restricted <small>hanya saat menghubungkan</small></label>
+        <div class="field-grid"><input id="scalev-api-key" type="password" autocomplete="off" placeholder="rk_…"><button class="button button-primary" id="scalev-connect" type="button">Hubungkan Scalev</button></div>
+        <p class="field-hint">Buat restricted API key di Scalev dengan izin <code>product:list</code>. Key dikirim langsung ke server melalui HTTPS, dienkripsi saat disimpan, dan tidak ditampilkan kembali. Jangan tempelkan key di chat.</p>
+        <div class="field-grid"><input id="scalev-product-search" type="search" placeholder="Cari produk Scalev"><button class="button button-quiet" id="scalev-refresh" type="button">Muat katalog</button></div>
+        <div id="scalev-products" class="owner-checklist" aria-live="polite"><p class="field-hint">Belum ada produk yang dimuat.</p></div>
+        <div class="owner-actions"><a class="button button-quiet" href="https://app.scalev.com/setting/developers/api-keys" target="_blank" rel="noopener">Buka pengaturan API Scalev ↗</a><a class="button button-quiet" href="https://app.scalev.com/" target="_blank" rel="noopener">Buka pengaturan pembayaran Scalev ↗</a><button class="button button-quiet" id="scalev-disconnect" type="button">Putuskan koneksi</button></div>
+        <p class="field-hint">Scalev menyimpan rekening, payment gateway, dan metode pembayaran merchant. Checkout website baru bisa diaktifkan setelah konfigurasi toko dan pembayaran diperiksa; pengaturan Villa di atas hanya mencatat harga, DP, dan ID produk.</p>
+      </section>
+    <section class="owner-card website-service-owner" id="website-service">
+      <div class="owner-card-heading"><span class="step-chip">WD</span><div><h3>webAI Website Design Service</h3><p>Pengaturan khusus untuk <strong>buatwebsite.pyrai.net</strong>. Harga, WhatsApp, SEO, dan galeri tersimpan di rekaman terpisah dan tidak mengubah pengaturan website lain.</p></div></div>
+      <p class="service-isolation-note">Formulir ini hanya menyimpan ke <code>website-design-service-settings</code>. Gunakan bagian ini untuk mengelola jasa pembuatan website per proyek; layanan ini berbeda dari langganan platform webAI.</p>
+      <form id="website-service-form">
+        <h4>Identitas & konten</h4>
+        <div class="field-grid"><div><label class="field-label" for="wds-brand">Nama brand</label><input id="wds-brand" maxlength="80" required></div><div><label class="field-label" for="wds-service-name">Nama layanan</label><input id="wds-service-name" maxlength="100" required></div></div>
+        <label class="field-label" for="wds-headline">Judul utama <small>pisahkan bagian berwarna dengan tanda |</small></label><input id="wds-headline" maxlength="160" required>
+        <label class="field-label" for="wds-lead">Deskripsi hero</label><textarea id="wds-lead" rows="3" maxlength="600" required></textarea>
+        <div class="field-grid"><div><label class="field-label" for="wds-cta">Teks tombol utama</label><input id="wds-cta" maxlength="40" required></div><div><label class="field-label" for="wds-accent">Warna aksen</label><input id="wds-accent" type="color"><span id="wds-accent-value"></span></div></div>
+        <div class="field-grid"><div><label class="field-label" for="wds-whatsapp">WhatsApp resmi layanan</label><input id="wds-whatsapp" inputmode="tel" placeholder="6281234567890"></div><div><label class="field-label" for="wds-seo-title">Judul SEO</label><input id="wds-seo-title" maxlength="160"></div></div>
+        <label class="field-label" for="wds-seo-description">Deskripsi SEO</label><textarea id="wds-seo-description" rows="2" maxlength="200"></textarea>
+        <h4>Harga per jenis website</h4><p class="field-hint">Angka Rupiah tanpa titik. Untuk Website Custom, kolom Premium dapat dikosongkan jika tidak ditawarkan.</p>
+        <div id="wds-prices" class="wds-prices"></div>
+        <h4>Galeri referensi template</h4><p class="field-hint">Sesuaikan judul, kategori, keterangan, dan gambar pada setiap kartu. Unggahan disimpan ke media pusat PYRAI.NET.</p>
+        <div id="wds-gallery" class="wds-gallery"></div>
+        <div class="owner-actions"><button class="button button-primary" type="submit">Simpan pengaturan Website Design Service</button><button class="button button-quiet" type="button" id="wds-preview">Lihat buatwebsite.pyrai.net</button><button class="button button-quiet" type="button" id="wds-reset">Kembalikan bawaan layanan ini</button><span id="wds-save-state" role="status" aria-live="polite"></span></div>
+      </form>
+    </section>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-top"><a class="brand brand-light" href="https://pyrai.net/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>PYRAMID</strong><small>GROUP</small></span></a>
+  <p>Satu kelompok usaha, beragam layanan dan produk.</p></div>
+  <div class="footer-bottom"><span>© 2026 Pyramid Group</span><a href="https://pyrai.net/#kontak">Informasi kontak</a><span class="preview-label">Panel privat Owner</span></div>
+</footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Owner Control Center PYRAI.NET","applicationCategory":"BusinessApplication"}</script>
+<script defer src="/assets/pwa-install.js?v=c95cc84ad390"></script>
+</body></html>

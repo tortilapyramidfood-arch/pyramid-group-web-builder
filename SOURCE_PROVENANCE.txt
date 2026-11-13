@@ -1,0 +1,15 @@
+PYRAMID GROUP SOURCE EXPORT
+Export prepared: 2026-11-13 Asia/Jakarta
+
+PYRAI.NET main Site
+Project: Pyramid Group — PYRAI.NET
+Published Site version: 18
+Source commit: b38e00c8eabda645950f9ef4ca05693bd5439e2f
+
+Owner Control Center Site
+Project: PYRAI.NET Owner Control Center
+Published Site version: 12
+Source commit: 49f839e278dd68f3a6a7cdbd0861d01206af8f26
+Owner v12 contains the PWA installation changes prepared and published with Owner approval.
+
+Git history, runtime secrets, and Cloudflare R2 object contents were intentionally excluded.

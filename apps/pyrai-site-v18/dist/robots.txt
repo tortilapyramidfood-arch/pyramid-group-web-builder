@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+Allow: /webai/
+Sitemap: https://pyrai.net/sitemap.xml
