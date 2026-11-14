@@ -1,0 +1,105 @@
+name: Deploy AKU MUSLIM to PYRAI.NET (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Konfirmasi rilis AKU MUSLIM di jalur pyrai.net/aku-muslim/"
+        type: choice
+        required: true
+        default: CANCEL
+        options:
+          - CANCEL
+          - DEPLOY-AKU-MUSLIM
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pyrai-aku-muslim-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ inputs.confirmation == 'DEPLOY-AKU-MUSLIM' }}
+    runs-on: ubuntu-latest
+    environment: pyrai-production
+    timeout-minutes: 30
+    steps:
+      - name: Checkout pinned release source (not main website)
+        uses: actions/checkout@v4
+        with:
+          ref: 302644320f3ae679280b107adb316bc3fa40eaf3
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require Cloudflare secrets without printing them
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        shell: bash
+        run: |
+          for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_ZONE_ID; do
+            if [[ -z "${!key}" ]]; then
+              echo "::error::GitHub Actions secret ${key} belum diatur. Tidak ada deployment."
+              exit 1
+            fi
+          done
+          echo "PASS: Three Cloudflare secrets are present (not displayed)"
+      - name: Rebuild and run browser tests before Production
+        shell: bash
+        working-directory: apps/pyrai-site-v18
+        run: |
+          python scripts/build.py
+          python scripts/build_worker.py
+          python -m py_compile aku-muslim/deploy/cloudflare_preflight.py
+          node --check aku-muslim/deploy/worker.js
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python aku-muslim/tests/test_landing.py
+          python aku-muslim/deploy/pack_release.py
+      - name: Verify Cloudflare zone, account, routes, homepage and API
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        shell: bash
+        run: python apps/pyrai-site-v18/aku-muslim/deploy/cloudflare_preflight.py pre
+      - name: Dry-run Cloudflare release
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: apps/pyrai-site-v18/aku-muslim/deploy/release
+        run: npx --yes wrangler@4 deploy --dry-run
+      - name: Deploy isolated Worker only at /aku-muslim/
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: apps/pyrai-site-v18/aku-muslim/deploy/release
+        run: npx --yes wrangler@4 deploy
+      - name: Verify live site and unrelated PYRAI.NET services
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        shell: bash
+        run: python apps/pyrai-site-v18/aku-muslim/deploy/cloudflare_preflight.py post
+      - name: Write deployment result
+        if: success()
+        run: |
+          echo "AKU MUSLIM Production: PASS" >> "$GITHUB_STEP_SUMMARY"
+          echo "URL: https://pyrai.net/aku-muslim/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Scope: dedicated Worker and paths only; homepage and API health verified." >> "$GITHUB_STEP_SUMMARY"
+      - name: Failure guard / manual rollback instruction
+        if: failure()
+        run: |
+          echo "AKU MUSLIM Production: STOP / investigate" >> "$GITHUB_STEP_SUMMARY"
+          echo "No other Pyramid Group app was selected for deployment." >> "$GITHUB_STEP_SUMMARY"
+          echo "If Worker deploy already happened, inspect pyrai-aku-muslim-landing routes; remove ONLY those routes to revert." >> "$GITHUB_STEP_SUMMARY"
