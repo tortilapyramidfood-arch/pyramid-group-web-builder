@@ -1,0 +1,49 @@
+name: AKU MUSLIM Preview Build + Browser QA
+on:
+  push:
+    branches:
+      - feature/aku-muslim-landing-preview
+  pull_request:
+    branches:
+      - gemini-development
+    paths:
+      - 'apps/pyrai-site-v18/**'
+      - '.github/workflows/aku-muslim-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/pyrai-site-v18
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Build static site
+        run: python scripts/build.py
+      - name: Build Worker bundle
+        run: python scripts/build_worker.py
+      - name: Verify bundle JS syntax
+        run: node --check dist/server/index.js
+      - name: Browser QA + screenshots 390px and 1440px
+        run: python aku-muslim/tests/test_landing.py
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aku-muslim-browser-qa
+          path: apps/pyrai-site-v18/qa-artifacts/
+          if-no-files-found: warn
