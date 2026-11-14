@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/aku-muslim-landing-preview
+      - release/aku-muslim-isolated-worker
   pull_request:
     branches:
       - gemini-development
@@ -40,6 +41,19 @@ jobs:
         run: node --check dist/server/index.js
       - name: Browser QA + screenshots 390px and 1440px
         run: python aku-muslim/tests/test_landing.py
+      - name: Package isolated Cloudflare Worker (no deployment)
+        run: |
+          node --check aku-muslim/deploy/worker.js
+          python aku-muslim/deploy/pack_release.py
+      - name: Validate Wrangler package with dry-run (never deploy)
+        run: npx --yes wrangler@4 deploy --dry-run --config aku-muslim/deploy/release/wrangler.toml
+      - name: Upload isolated release package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aku-muslim-cloudflare-route-release
+          path: apps/pyrai-site-v18/aku-muslim/deploy/aku-muslim-cloudflare-route-release.zip
+          if-no-files-found: warn
       - name: Upload screenshots and report
         if: always()
         uses: actions/upload-artifact@v4
