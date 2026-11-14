@@ -61,7 +61,7 @@ def run():
                 assert "Al-Mulk" in page.locator(".reader").inner_text()
                 page.locator("#theme").click()
                 assert page.locator("body").evaluate("(e) => e.classList.contains('dark')")
-                page.locator(".open-modal").first.click()
+                page.locator(".hero .open-modal").click()
                 assert page.locator("#status-modal").get_attribute("aria-hidden") == "false"
                 page.locator("#modal-close").click()
                 assert page.locator("#status-modal").get_attribute("aria-hidden") == "true"
