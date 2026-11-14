@@ -76,7 +76,7 @@ def verify_routes(zone_id, require_deployed=False):
         pattern = entry.get("pattern", "")
         worker = entry.get("script")
         if pattern in ROUTES:
-            if worker != WORKER and worker is not None:
+            if worker != WORKER:
                 fail(f"Route {pattern} milik Worker lain. Jangan menimpa.")
             if require_deployed and worker != WORKER:
                 fail(f"Route {pattern} belum menunjuk Worker AKU MUSLIM.")
