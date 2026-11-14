@@ -1,0 +1,21 @@
+name = "pyrai-aku-muslim-landing"
+main = "./worker.js"
+compatibility_date = "2026-11-14"
+workers_dev = false
+
+# Path-scoped routes keep the existing PYRAI.NET Worker/API untouched.
+# Wrangler deploy requires authorized access to the existing pyrai.net Cloudflare zone.
+[[routes]]
+pattern = "pyrai.net/aku-muslim"
+zone_name = "pyrai.net"
+
+[[routes]]
+pattern = "pyrai.net/aku-muslim/*"
+zone_name = "pyrai.net"
+
+[assets]
+directory = "./public"
+base_path = "/aku-muslim"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "none"
