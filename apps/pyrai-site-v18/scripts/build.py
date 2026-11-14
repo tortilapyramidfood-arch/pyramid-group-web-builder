@@ -155,7 +155,7 @@ def icon_for(slug):
 def home():
     title="Pyramid Group — Ekosistem Usaha dan Layanan"
     description="Kenali usaha Pyramid Group: pangan dan distribusi, akomodasi, jasa pembuatan website, commerce, pendidikan, dan platform digital."
-    cards="".join(card(b) for b in BUSINESSES)
+    cards="".join(card(b) for b in BUSINESSES) + """<article class="business-card" style="--accent:#0d8b68"><div class="card-top"><span class="business-icon" aria-hidden="true"><span>☪</span></span><span class="eyebrow">Aplikasi ibadah</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>AKU MUSLIM</h3><p>Sahabat ibadah setiap hari: salat, Al-Qur\u0027an, kiblat, dan tracker ibadah. Lihat pratinjau aplikasinya.</p><a class="text-link" href="/aku-muslim/">Jelajahi AKU MUSLIM<span aria-hidden="true"> →</span></a></article>"""
     return f"""{base_head(title,description,"https://pyrai.net/")}
 <body class="home-page" data-site-id="home">
 {header()}
@@ -174,7 +174,7 @@ def home():
       <div class="art-caption"><span class="art-caption-mark">P</span><span><strong>PYRAMID GROUP</strong><small>Beragam usaha · satu ekosistem</small></span></div>
       <div class="art-columns"><div class="art-column c-one"><span>PANGAN</span></div><div class="art-column c-two"><span>LAYANAN</span></div><div class="art-column c-three"><span>DIGITAL</span></div></div>
       <div class="art-base"></div>
-      <div class="art-small-card"><span>01 — 07</span><strong>Temukan layanan yang Anda butuhkan</strong><span class="small-arrow">↗</span></div>
+      <div class="art-small-card"><span>01 — 08</span><strong>Temukan layanan yang Anda butuhkan</strong><span class="small-arrow">↗</span></div>
     </div>
   </section>
 
@@ -459,9 +459,19 @@ for target in (DIST / "rental", DIST / "subdomains" / "rental"):
         shutil.copy2(SERVICE_SOURCE / filename, target / filename)
     shutil.copytree(SERVICE_SOURCE / "assets", target / "assets", dirs_exist_ok=True)
 
-(DIST/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"  <url><loc>{url}</loc></url>" for url in ["https://pyrai.net/"]+[business_url(b["slug"]) for b in BUSINESSES])+"\n</urlset>\n",encoding="utf-8")
+(DIST/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"  <url><loc>{url}</loc></url>" for url in ["https://pyrai.net/"]+[business_url(b["slug"]) for b in BUSINESSES]+["https://pyrai.net/aku-muslim/"])+"\n</urlset>\n",encoding="utf-8")
 # Export catalog/config data for the editor or future CMS integration.
 (ROOT/"content").mkdir(exist_ok=True)
+# Copy isolated AKU MUSLIM landing page into static distribution (no React runtime required).
+AKU_MUSLIM_SOURCE = ROOT / "aku-muslim"
+AKU_MUSLIM_TARGET = DIST / "aku-muslim"
+AKU_MUSLIM_TARGET.mkdir(parents=True, exist_ok=True)
+for filename in ("index.html", "styles.css", "app.js"):
+    source = AKU_MUSLIM_SOURCE / filename
+    if not source.is_file():
+        raise SystemExit(f"AKU MUSLIM file missing: {source}")
+    shutil.copy2(source, AKU_MUSLIM_TARGET / filename)
+
 (ROOT/"content/businesses.json").write_text(json.dumps(BUSINESSES,ensure_ascii=False,indent=2),encoding="utf-8")
 print(f"Generated home + {len(BUSINESSES)} business pages")
 
