@@ -127,7 +127,7 @@ def header(active=""):
   </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-    <a href="/#usaha">Usaha</a><a href="/#tentang">Tentang</a><a href="/#kontak">Kontak</a>
+    <a href="/#usaha">Usaha</a><a href="/aplikasi/">Aplikasi</a><a href="/#tentang">Tentang</a><a href="/#kontak">Kontak</a>
     <a class="nav-cta" href="/#usaha">Jelajahi usaha <span aria-hidden="true">↗</span></a>
   </nav>
 </header>"""
@@ -459,7 +459,7 @@ for target in (DIST / "rental", DIST / "subdomains" / "rental"):
         shutil.copy2(SERVICE_SOURCE / filename, target / filename)
     shutil.copytree(SERVICE_SOURCE / "assets", target / "assets", dirs_exist_ok=True)
 
-(DIST/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"  <url><loc>{url}</loc></url>" for url in ["https://pyrai.net/"]+[business_url(b["slug"]) for b in BUSINESSES]+["https://pyrai.net/aku-muslim/"])+"\n</urlset>\n",encoding="utf-8")
+(DIST/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"  <url><loc>{url}</loc></url>" for url in ["https://pyrai.net/","https://pyrai.net/aplikasi/"]+[business_url(b["slug"]) for b in BUSINESSES]+["https://pyrai.net/aku-muslim/"])+"\n</urlset>\n",encoding="utf-8")
 # Export catalog/config data for the editor or future CMS integration.
 (ROOT/"content").mkdir(exist_ok=True)
 # Copy isolated AKU MUSLIM landing page into static distribution (no React runtime required).
@@ -473,5 +473,12 @@ for filename in ("index.html", "styles.css", "app.js"):
     shutil.copy2(source, AKU_MUSLIM_TARGET / filename)
 
 (ROOT/"content/businesses.json").write_text(json.dumps(BUSINESSES,ensure_ascii=False,indent=2),encoding="utf-8")
+APP_HUB_SOURCE = ROOT / "aplikasi"
+APP_HUB_TARGET = DIST / "aplikasi"
+if not (APP_HUB_SOURCE / "index.html").is_file():
+    raise SystemExit("aplikasi/index.html is required to build the application hub")
+APP_HUB_TARGET.mkdir(parents=True, exist_ok=True)
+shutil.copy2(APP_HUB_SOURCE / "index.html", APP_HUB_TARGET / "index.html")
+
 print(f"Generated home + {len(BUSINESSES)} business pages")
 
