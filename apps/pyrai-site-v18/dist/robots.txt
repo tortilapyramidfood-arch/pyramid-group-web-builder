@@ -1,4 +1,5 @@
 User-agent: *
-Disallow: /
-Allow: /webai/
+Allow: /
+Disallow: /api/
+Disallow: /owner/
 Sitemap: https://pyrai.net/sitemap.xml
