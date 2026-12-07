@@ -1,0 +1,83 @@
+name: PYRAI.NET AdSense build and Worker artifact (no deploy)
+
+on:
+  push:
+    branches:
+      - feature/pyrai-adsense-20261207
+    paths:
+      - 'apps/pyrai-site-v18/**'
+      - '.github/workflows/pyrai-adsense-build-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/pyrai-site-v18
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate latest static site
+        run: python scripts/build.py
+      - name: Bundle Cloudflare Worker including ads.txt
+        run: python scripts/build_worker.py
+      - name: Verify generated assets and runtime routes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          home = Path("dist/index.html").read_text()
+          ads = Path("dist/ads.txt").read_text()
+          robots = Path("dist/robots.txt").read_text()
+          bundle = Path("dist/server/index.js").read_text()
+          expected = "google.com, pub-1087085205614172, DIRECT, f08c47fec0942fa0\n"
+          assert ads == expected, "ads.txt does not match required seller entry"
+          assert home.count('name="google-adsense-account"') == 1, "AdSense meta must appear once"
+          assert home.count('adsbygoogle.js?client=ca-pub-1087085205614172') == 1, "AdSense script must appear once"
+          assert '<meta name="robots" content="index,follow">' in home, "Homepage still noindexed"
+          assert 'Allow: /' in robots, "Homepage blocked by robots.txt"
+          assert '"/ads.txt"' in bundle, "Cloudflare Worker bundle lacks ads.txt root asset"
+          assert 'text/plain; charset=utf-8' in bundle, "Worker lacks plain text MIME"
+          print("PASS: root ads.txt and homepage verification are in built Worker")
+          PY
+          node --check dist/server/index.js
+          cp dist/server/index.js dist/server/index.mjs
+          node --input-type=module <<'JS'
+          import { pathToFileURL } from 'node:url';
+          const { default: worker } = await import(pathToFileURL(process.cwd() + '/dist/server/index.mjs'));
+          const requests = [
+            ['/ads.txt', 'google.com, pub-1087085205614172, DIRECT, f08c47fec0942fa0'],
+            ['/robots.txt', 'Allow: /'],
+            ['/', 'google-adsense-account']
+          ];
+          for (const [path, expected] of requests) {
+            const response = await worker.fetch(new Request('https://pyrai.net' + path), {});
+            const body = await response.text();
+            if (response.status !== 200 || !body.includes(expected)) throw Error(path + ' failed: ' + response.status);
+            if (path === '/ads.txt' && !response.headers.get('content-type')?.startsWith('text/plain')) throw Error('ads.txt MIME mismatch');
+            console.log('PASS', path, response.status);
+          }
+          JS
+      - name: Create deployment-candidate archive (not Production deployment)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          with ZipFile("pyrai-adsense-worker-build.zip", "w", ZIP_DEFLATED) as z:
+              for f in ["dist/server/index.js", "dist/index.html", "dist/ads.txt", "dist/robots.txt"]:
+                  z.write(f, f)
+          PY
+      - name: Upload verified Worker candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyrai-adsense-worker-build-candidate
+          path: apps/pyrai-site-v18/pyrai-adsense-worker-build.zip
+          if-no-files-found: error

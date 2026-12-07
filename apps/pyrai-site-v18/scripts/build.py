@@ -156,7 +156,10 @@ def home():
     title="Pyramid Group — Ekosistem Usaha dan Layanan"
     description="Kenali usaha Pyramid Group: pangan dan distribusi, akomodasi, jasa pembuatan website, commerce, pendidikan, dan platform digital."
     cards="".join(card(b) for b in BUSINESSES) + """<article class="business-card" style="--accent:#0d8b68"><div class="card-top"><span class="business-icon" aria-hidden="true"><span>☪</span></span><span class="eyebrow">Aplikasi ibadah</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>AKU MUSLIM</h3><p>Sahabat ibadah setiap hari: salat, Al-Qur\u0027an, kiblat, dan tracker ibadah. Lihat pratinjau aplikasinya.</p><a class="text-link" href="/aku-muslim/">Jelajahi AKU MUSLIM<span aria-hidden="true"> →</span></a></article>"""
-    return f"""{base_head(title,description,"https://pyrai.net/")}
+    adsense_tags = """<meta name="google-adsense-account" content="ca-pub-1087085205614172" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1087085205614172" crossorigin="anonymous"></script>"""
+    homepage_head = base_head(title,description,"https://pyrai.net/", robots="index,follow").replace("</head>", adsense_tags + "\n</head>")
+    return f"""{homepage_head}
 <body class="home-page" data-site-id="home">
 {header()}
 <main id="konten">
@@ -446,7 +449,9 @@ for b in BUSINESSES:
         if asset.is_file(): shutil.copy2(asset,root_assets/asset.name)
     (root_dir/"robots.txt").write_text("User-agent: *\nDisallow: /\n",encoding="utf-8")
     (root_dir/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+business_url(b["slug"])+'</loc></url></urlset>\n',encoding="utf-8")
-(DIST/"robots.txt").write_text("User-agent: *\nDisallow: /\nAllow: /webai/\nSitemap: https://pyrai.net/sitemap.xml\n",encoding="utf-8")
+(DIST/"robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /owner/\nSitemap: https://pyrai.net/sitemap.xml\n",encoding="utf-8")
+# Bundle the AdSense seller verification file in the site root and Cloudflare Worker assets.
+shutil.copy2(ROOT / "public" / "ads.txt", DIST / "ads.txt")
 # The former Rental Pyramid location is now the standalone Website Design Service page.
 SERVICE_SOURCE = ROOT / "website-design-service"
 if not (SERVICE_SOURCE / "index.html").is_file():
